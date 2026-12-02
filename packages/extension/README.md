@@ -28,7 +28,26 @@ See **[Windows install, uninstall, and extra configuration](https://github.com/h
 for uninstall instructions, custom server paths, runtime modes, and contributor
 installation. CodeBurn remains optional and separate.
 
-![Harness Lens metrics overview](https://raw.githubusercontent.com/harness-lens/harness-lens-vscode/main/packages/extension/media/screenshots/metrics-overview.png)
+## Evidence at a glance
+
+The Metrics Center follows the active VS Code theme instead of imposing a
+separate product palette. It uses editor color tokens throughout and preserves
+contrast in forced-color environments.
+
+**Navigate token use turn by turn while keeping the selected action's evidence
+and metrics visible.**
+
+![Harness Lens observed-turn token lens](https://raw.githubusercontent.com/harness-lens/harness-lens-vscode/main/packages/extension/media/screenshots/observed-turn-token-lens.png)
+
+**Review coverage, context, findings, quality, runtime status, and deterministic
+change direction together.**
+
+![Harness Lens metrics center overview](https://raw.githubusercontent.com/harness-lens/harness-lens-vscode/main/packages/extension/media/screenshots/metrics-center-overview.png)
+
+**Compare content-free local snapshots without sending workspace evidence to a
+remote dashboard.**
+
+![Harness Lens local history pagination](https://raw.githubusercontent.com/harness-lens/harness-lens-vscode/main/packages/extension/media/screenshots/local-history-pagination.png)
 
 ## Available today
 
@@ -77,8 +96,12 @@ Observed flow is separate from CodeBurn aggregate selection and defaults to
 `harnessLens.observedFlow.mode` to `snapshot` and
 `harnessLens.observedFlow.snapshotPath` to its JSON file. The extension passes
 only these explicit settings to the server, stores no trace, and renders only a
-validated bounded relationship graph. Use **Harness Lens: Refresh Observed
-Flow** after the snapshot changes.
+validated bounded relationship graph and aligned per-turn token timeline. The
+token lens distinguishes measured and explicitly estimated totals, keeps absent
+usage as a gap, and synchronizes its slider with layered Sankey actions. Its
+wide layout scales centered visualization controls beside the metrics without
+hiding overflow; narrow layouts place the metrics below the chart and slider.
+Use **Harness Lens: Refresh Observed Flow** after the snapshot changes.
 
 ## Language server
 
@@ -92,10 +115,12 @@ The metrics center requires a server supporting
 [PR #23](https://github.com/harness-lens/language-server/pull/23) and accepted in
 immutable merge
 [`496f288`](https://github.com/harness-lens/language-server/commit/496f28889b40522676c6d7a59a0b9b2d1af8e700).
-Observed flow additionally requires `harnessLens/observedFlow` and
-`harnessLens.refreshObservedFlow` support, implemented by immutable
-language-server revision
-[`82ce7e5`](https://github.com/harness-lens/language-server/commit/82ce7e5008793defd277264218e731c32160342b).
+Observed flow and the per-turn token timeline additionally require
+`harnessLens/observedFlow` and `harnessLens.refreshObservedFlow` support from
+language-server
+[PR #35](https://github.com/harness-lens/language-server/pull/35), pinned at
+immutable revision
+[`2b7d66b`](https://github.com/harness-lens/language-server/commit/2b7d66b0d05961d3556e1cc39fd9f8f56fa7f1b4).
 Language server stays external rather than becoming bundled build dependency.
 Older servers continue to provide standard diagnostics but cannot populate dashboard.
 

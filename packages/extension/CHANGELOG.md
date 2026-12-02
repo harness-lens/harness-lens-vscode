@@ -5,11 +5,34 @@
 
 ## Unreleased
 
+- Fix npm release publication to use an unambiguous local tarball path and add
+  checksum-verified recovery from immutable GitHub release assets without an
+  empty token placeholder interfering with trusted publishing.
+
+## 0.0.5
+
+- Add bottom-centered ten-row pagination to warning and error findings.
+- Center the Sankey and token chart in their available desktop space, scale the
+  token plot to use that space without losing overflow, keep the turn slider
+  directly below its chart, and move metrics below both on narrow screens.
+- Refresh the Marketplace gallery around token navigation, workspace metrics,
+  local history, and alignment with the active VS Code theme.
+
 ## 0.0.4
 
 - Add a provider-neutral, accessible Sankey and equivalent table for measured
   adjacent action transitions, with bounded server-side filters and explicit
   evidence availability.
+- Add a right-side Sankey inspector for selected actions and transitions,
+  including bounded metrics, provenance, and side-by-side evidence navigation.
+- Show the bounded evidence filename beneath each navigable Sankey action.
+- Keep the Sankey, inspector, and flow controls aligned with responsive flex
+  layouts and a taller compact-panel graph viewport.
+- Add an accessible per-turn token lens below the Sankey with stacked input and
+  output bars, cached-input markers, explicit evidence gaps, attributed cost,
+  source navigation, and a synchronized turn slider.
+- Add client-side search and ten-row, bottom-centered pagination to local
+  report history.
 
 ## 0.0.3
 

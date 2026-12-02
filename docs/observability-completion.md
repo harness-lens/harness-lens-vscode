@@ -13,7 +13,9 @@ The observed-flow slice is implemented separately from per-call history:
 provider-neutral LSP projections feed a local accessible Sankey and equivalent
 table. The renderer exposes metric, denominator, share, sample size, window,
 provenance, completeness, active filters, layered cycles, and explicit missing
-evidence states. It does not persist or analyze traces in editor code.
+evidence states. An aligned bounded turn lens visualizes validated token usage,
+cache, cost, and explicit gaps without inferring them from static estimates. It
+does not persist or analyze traces in editor code.
 
 ## This PR stack
 
@@ -32,6 +34,8 @@ evidence states. It does not persist or analyze traces in editor code.
   runtime status, and local history in Activity Bar and dedicated webview.
   Section navigation, file filtering, source navigation, runtime settings, and
   explicit refresh actions make these views usable without a separate app.
+  Findings and local history use bounded ten-row pagination so long warning
+  lists do not make the metrics center unbounded.
 
 Merge Core before SDK, then consumers. The hub's submodule pins and repository
 split documentation update only after owning PRs merge. Downstream PRs may be
@@ -43,6 +47,7 @@ published commits, not branch names or local paths.
 - [x] Core formatting, Clippy, and tests.
 - [x] SDK workspace formatting, Clippy, and tests against immutable Core SHA.
 - [x] Extension type/version checks and model/rendering tests.
+- [x] Warning/error finding pagination, including empty and multi-page states.
 - [x] VSIX archive identity, content audit, reproducible SBOMs, and checksums.
 - [x] Isolated Windows VS Code installation and extension-host activation,
   discovery, command registration, and metrics webview smoke.
